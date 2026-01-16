@@ -51,8 +51,16 @@ import boto3
 import requests
 import pandas
 import pyarrow
+import fastapi
+import uvicorn
 
 print("All dependencies installed!")
+```
+
+## Run FastAPI Server
+
+```bash
+uv run uvicorn main:app --reload
 ```
 
 ## Dependencies
@@ -63,3 +71,5 @@ print("All dependencies installed!")
 | requests | HTTP client for Weather API      |
 | pandas   | Data manipulation                |
 | pyarrow  | Parquet file support             |
+| fastapi  | Web API framework                |
+| uvicorn  | ASGI server for FastAPI          |
