@@ -6,6 +6,12 @@ MinIO is an S3-compatible object storage that runs locally. It works with the st
 
 ### 1. Start MinIO
 
+**Option A: Docker Compose (recommended)**
+```bash
+docker compose up -d
+```
+
+**Option B: Docker run**
 ```bash
 docker run -p 9000:9000 -p 9001:9001 \
   -e "MINIO_ROOT_USER=minioadmin" \
