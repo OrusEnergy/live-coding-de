@@ -11,5 +11,20 @@ services:
     volumes:
       - minio-data:/data
 
+  minio-init:
+    image: minio/mc
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set myminio http://minio:9000 minioadmin minioadmin 2>/dev/null; do
+        echo 'Waiting for MinIO to be ready...';
+        sleep 2;
+      done;
+      mc mb myminio/data --ignore-existing;
+      echo 'Bucket data created successfully';
+      "
+    restart: "no"
+
 volumes:
   minio-data:

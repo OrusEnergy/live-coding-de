@@ -37,4 +37,4 @@ uv sync                # Install dependencies
 - [FastAPI](docs/fastapi.md)
 - [Python Setup](docs/python-setup.md)
 
-## Time: 60 minutes
+## Time: 40 minutes

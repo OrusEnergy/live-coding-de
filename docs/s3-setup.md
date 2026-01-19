@@ -11,6 +11,8 @@ MinIO is an S3-compatible object storage that runs locally. It works with the st
 docker compose up -d
 ```
 
+> **Note:** When using Docker Compose, the `data` bucket is automatically created on startup. You can skip the bucket creation step in your code.
+
 **Option B: Docker run**
 ```bash
 docker run -p 9000:9000 -p 9001:9001 \
@@ -51,6 +53,8 @@ s3 = boto3.client(
 ### Common Operations
 
 #### Create a Bucket
+
+> **Note:** If you're using Docker Compose, the bucket is created automatically. You only need this step if using Docker run or a custom setup.
 
 ```python
 s3.create_bucket(Bucket="weather-data")
@@ -176,7 +180,12 @@ df = pd.read_parquet(io.BytesIO(response["Body"].read()))
 
 ### "Bucket does not exist"
 
-Create the bucket first:
+If using Docker Compose, the bucket should be created automatically. If it's missing, check the `minio-init` container logs:
+```bash
+docker compose logs minio-init
+```
+
+Otherwise, create the bucket manually:
 ```python
 s3.create_bucket(Bucket="weather-data")
 ```
